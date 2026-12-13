@@ -1,6 +1,6 @@
 // Emblème NEGOFRAQ en verre 3D dans le bandeau des pages intérieures.
 // Verre et studio repris du gabarit « Premium 3D Glass » (Three.js r160, licence MIT).
-import * as THREE from '../vendor/three.module.js';
+import * as THREE from '../vendor/three.module.min.js';
 import CONTOURS from './logo-3d-contours.js';
 
 const ETENDUE = 3.2;   // taille de l'emblème, en unités monde

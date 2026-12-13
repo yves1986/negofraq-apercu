@@ -1,6 +1,6 @@
 // Objets 3D du bandeau, sculptés par le code pour pouvoir se séparer en morceaux au défilement.
 // Chaque fonction renvoie { groupe, pieces } : `pieces` liste ce qui se détache.
-import * as THREE from '../vendor/three.module.js';
+import * as THREE from '../vendor/three.module.min.js';
 
 const { sin, cos, abs, pow, PI, atan2, sqrt } = Math;
 
