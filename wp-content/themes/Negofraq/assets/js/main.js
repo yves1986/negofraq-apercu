@@ -51,3 +51,34 @@ document.addEventListener('DOMContentLoaded', function () {
 		observer.observe(el);
 	});
 });
+
+// Vidéos des cartes produits : ouverture dans une fenêtre, lecture lancée, arrêt à la fermeture.
+document.addEventListener('DOMContentLoaded', function () {
+	document.querySelectorAll('.card__video').forEach(function (bouton) {
+		var dialog = document.getElementById(bouton.dataset.video);
+		if (!dialog || typeof dialog.showModal !== 'function') {
+			return;
+		}
+		var video = dialog.querySelector('video');
+		bouton.addEventListener('click', function () {
+			dialog.showModal();
+			var lecture = video.play();
+			if (lecture && lecture.catch) {
+				lecture.catch(function () {});
+			}
+		});
+		dialog.querySelector('.video-dialog__fermer').addEventListener('click', function () {
+			dialog.close();
+		});
+		// Clic sur le fond sombre : fermer.
+		dialog.addEventListener('click', function (e) {
+			if (e.target === dialog) {
+				dialog.close();
+			}
+		});
+		dialog.addEventListener('close', function () {
+			video.pause();
+			bouton.focus();
+		});
+	});
+});
