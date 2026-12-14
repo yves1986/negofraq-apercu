@@ -446,3 +446,7 @@ h3 { font-size: 1.2rem; }
 	html { scroll-behavior: auto; }
 	*, *::before, *::after { transition: none !important; }
 }
+
+/* Section vidéo dans une page (ex. Programmes agricoles). */
+.section--video .wp-block-video { margin: 24px 0 0; max-width: 960px; }
+.section--video .wp-block-video video { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); background: #000; }
